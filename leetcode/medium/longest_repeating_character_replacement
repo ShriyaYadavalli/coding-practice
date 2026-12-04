@@ -1,0 +1,35 @@
+"""
+Problem: Longest Repeating Character Replacement
+LeetCode: #424
+Difficulty: Medium
+Pattern: Sliding Window / Hashing
+
+Time Complexity: O(n)
+Space Complexity: O(1)
+"""
+
+class Solution:
+    def characterReplacement(self, s: str, k: int) -> int:
+        char_count = {}
+
+        left = 0
+        max_frequency = 0
+        max_length = 0
+
+        for right in range(len(s)):
+            # 1. Add the current character to the frequency dictionary
+            char = s[right]
+            char_count[char] = char_count.get(char,0) + 1
+
+            # 2. Update max_frequency
+            max_frequency = max(max_frequency, char_count[char])
+
+            # 3. Check if the current window is invalid
+            while ((right - left + 1) - max_frequency) > k:
+                char_count[s[left]] -= 1
+                left += 1
+
+            # 4. Update max_length
+            max_length = max(max_length, (right - left + 1))
+
+        return max_length
